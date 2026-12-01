@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/login"
 import Projects from "./pages/projects"
 import Tasks from "./pages/tasks"
-import Calendar from "./pages/calendar";
 import Clients from "./pages/clients";
 import Dashboard from "./pages/dashboard";
 import Settings from "./pages/settings";
@@ -14,6 +13,7 @@ import Adminlayout from "./pages/Admin/adminlayout";
 import AdminDashboard from "./pages/Admin/dashboard";
 import UserDetails from "./pages/Admin/userDetails";
 import AdminSettings from "./pages/Admin/settings";
+import Calendar from "./pages/calandar";
 
 function App(){
   return (

@@ -6,8 +6,8 @@ function Adminlayout() {
             <h1>Admin Panel</h1>
 
             <nav>
-                <Link to="/admin/dashboard">Dashboard</Link>
-                <Link to="/admin/userDetails">User Details</Link>
+                <Link to="/admin/dashboard">Dashboard  </Link>
+                <Link to="/admin/userDetails"> UserDetails  </Link>
                 <Link to="/admin/settings">Settings</Link>
             </nav>
 
