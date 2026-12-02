@@ -17,6 +17,7 @@ function Login(){
         const response = await API.post("/api/users/login", formdata)
         if(response.data.success === true){
         alert("login success");
+        localStorage.setItem("token", response.data.token);
         navigate("/dashboard", {state: response.data.user})
         }
     }catch(error){
