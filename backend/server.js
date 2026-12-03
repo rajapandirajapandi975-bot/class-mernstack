@@ -9,11 +9,13 @@ connectDB()
 
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const errormiddleware=require("./middleware/errorHandlingMiddleware")
 
 app.use(cors())
 app.use(express.json())
 app.use("/api/users", userRoutes);
 app.use("/api/auth",authRoutes)
+app.use(errormiddleware)
 
 app.get("/api/get", (req, res) => {
 res.send("Backend API is working successfully!");
