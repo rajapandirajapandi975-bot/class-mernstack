@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import API from "../components/FormSchema/api";
+import {jwtDecode} from"jwt-decode";
 
 function Login(){
     const navigate=useNavigate();
@@ -14,11 +15,21 @@ function Login(){
     const print = async (e)=>{
         e.preventDefault();
     try{
-        const response = await API.post("/api/users/login", formdata)
+        const response = await API.post("/api/auth/login", formdata)
         if(response.data.success === true){
-        alert("login success");
         localStorage.setItem("token", response.data.token);
-        navigate("/dashboard", {state: response.data.user})
+        const decoded=jwtDecode(response.data.token);
+        if(decoded.role==="admin"){
+            alert("Login Succes")
+            navigate("/admin/dashboard", {state: response.data.user})
+        }else if(decoded.role==="user"){
+            alert("Login Success");
+            navigate("/dashboard",{state: response.data.user})
+        }
+        else{
+            console.log("Invalid Role");
+        }
+        console.log(decoded);
         }
     }catch(error){
         console.log(error.response.data);
