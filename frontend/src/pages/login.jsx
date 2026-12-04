@@ -31,7 +31,7 @@ function Login(){
         }
         console.log(decoded);
         }
-    }catch(error){
+    } catch(error){
         console.log(error.response.data);
     }
 }
