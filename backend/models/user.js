@@ -32,7 +32,43 @@ const userSchema = new mongoose.Schema({
     profilePhotoKey:{
         type:String,
         default:null
+    },
+    settings: {
+    theme: {
+        type: String,
+        enum: ["light", "dark"],
+        default: "light"
+    },
+
+    notifications: {
+        taskReminder: {
+            type: Boolean,
+            default: true
+        },
+        projectReminder: {
+            type: Boolean,
+            default: true
+        },
+        statusUpdates: {
+            type: Boolean,
+            default: true
+        },
+        teamActivity: {
+            type: Boolean,
+            default: false
+        }
+    },
+
+    dateFormat: {
+        type: String,
+        default: "DD/MM/YYYY"
+    },
+
+    timezone: {
+        type: String,
+        default: "Asia/Kolkata"
     }
+}
 })
 
 module.exports = mongoose.model("User", userSchema);
