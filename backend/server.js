@@ -32,7 +32,7 @@ allowedHeaders:["content-Type","Authorization"]
 app.use(cors(corsOption))
 app.use(express.json())
 
-app.use(limit)
+//app.use(limit)
 app.use("/api/users",limit, userRoutes);
 app.use("/api/auth",limit, authRoutes)
 app.use("/api/tasks", limit, taskRoutes);
