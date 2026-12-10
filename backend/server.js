@@ -9,6 +9,7 @@ connectDB()
 
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const taskRoutes=require("./routes/taskRoutes")
 const errormiddleware=require("./middleware/errorHandlingMiddleware")
 const limit=require("./middleware/ratelimitmiddleware")
 
@@ -34,6 +35,7 @@ app.use(express.json())
 app.use(limit)
 app.use("/api/users",limit, userRoutes);
 app.use("/api/auth",limit, authRoutes)
+app.use("/api/tasks", limit, taskRoutes);
 app.use(errormiddleware)
 
 app.get("/api/get", (req, res) => {

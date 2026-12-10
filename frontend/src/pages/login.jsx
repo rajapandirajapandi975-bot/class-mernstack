@@ -41,44 +41,63 @@ function handlechange(e){
     setFormdata({...formdata,[e.target.name]:e.target.value})
 }
 
-    return( 
-    <>
-{/*
-    <div>
-        <label>Email </label>
-        <input placeholder="Enter email" required type="email" value={email} onChange={(e)=>setEmail(e.target.value)} />
+   return (
+    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-indigo-100 via-purple-100 to-blue-100 px-4">
+        <form
+            onSubmit={print}
+            className="w-full max-w-md bg-white rounded-2xl shadow-2xl px-8 py-10 border border-gray-100"
+        >
+            <div className="text-center mb-8">
+                <h1 className="text-3xl font-bold text-gray-800">
+                    Welcome Back!
+                </h1>
 
-        <label>Password </label>
-        <input placeholder="Enter Password" required type="password" value={pass} onChange={(e)=>setPass(e.target.value)} />
+                <p className="text-gray-500 mt-2 text-sm">
+                    Login to continue your account
+                </p>
+            </div>
 
-        <button onClick={()=>console.log(email,pass)}>Submit</button>
+            <div className="flex flex-col gap-2 mb-5">
+                <label className="text-gray-700 font-medium">
+                    Email 
+                </label>
+
+                <input
+                    className="border border-gray-300 p-3 rounded-lg outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                    placeholder="Enter your email"
+                    required
+                    type="email"
+                    name="email"
+                    value={formdata.email}
+                    onChange={handlechange}
+                />
+            </div>
+            <div className="flex flex-col gap-2 mb-7">
+                <label className="text-gray-700 font-medium">
+                    Password
+                </label>
+
+                <input
+                    className="border border-gray-300 p-3 rounded-lg outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                    placeholder="Enter your password"
+                    required
+                    type="password"
+                    name="password"
+                    value={formdata.password}
+                    onChange={handlechange}
+                />
+            </div>
+
+            <button
+                type="submit"
+                className="w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg shadow-md hover:bg-indigo-700 hover:shadow-lg active:scale-95 transition duration-300"
+            >
+                Login
+            </button>
+
+
+        </form>
     </div>
-
-
-    <form onSubmit={print}>
-        <label>Email </label>
-        <input placeholder="Enter email" required type="email" value={email} onChange={(e)=>setEmail(e.target.value)} />
-
-        <label>Password </label>
-        <input placeholder="Enter Password" required type="password" value={pass} onChange={(e)=>setPass(e.target.value)} />
-
-        <button type="submit">Submit.</button>
-    </form>
-    */}
-<div className="min-h-screen flex justify-center items-center bg-gray-300">
-    <form onSubmit={print} className="bg-white flex flex-col gap-4 px-8 py-10  border">
-        <h1 className="text-center text-2xl font-semibold ">Login</h1>
-
-        <label>Email </label>
-        <input className="border border-black p-1 rounded-2xl" placeholder="Enter your email" required type="email" name="email" onChange={handlechange} />
-
-        <label>Password </label>
-        <input className="border border-black p-1 rounded-2xl mb-8" placeholder="Enter Password" required type="password" name="password" onChange={handlechange} />
-
-        <button type="submit" className="bg-black text-white p-1 rounded-3xl">Submit</button>
-    </form>
-</div>
-    </>
-    );
+);
 }
 export default Login;

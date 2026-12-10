@@ -31,42 +31,102 @@ function Register() {
         }
        
     }
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-green-100 p-4">
+   return (
+    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-indigo-100 via-purple-100 to-blue-100 px-4 py-8">
 
-            <form onSubmit={handleSubmit(onSubmit1)} className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg space-y-4">
-                <h1 className="text-3xl font-bold text-center mb-6">Register</h1>
-                <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                    <input placeholder="Enter your name" type="text" id="name" {...register("name")} 
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"/>
-                    <p className="text-red-500 text-sm mt-1">{errors.name?.message}</p>
-                </div>
-                <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                    <input placeholder="Enter your email" type="email"  id="email" {...register("email")}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2 "/>
-                    <p className="text-red-500 text-sm mt-1">{errors.email?.message}</p>
-                </div>
-                <div>
-                    <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Password </label>
-                    <input placeholder="Enter password" type="password" id="password"  {...register("password")}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-2"/>
-                    <p className="text-red-500 text-sm mt-1">  {errors.password?.message}</p>
-                </div>
-                <div>
-                    <label htmlFor="age" className="block text-sm font-medium text-gray-700 mb-1"> Age </label>
-                    <input placeholder="Enter your age" type="number" id="age" {...register("age", { valueAsNumber: true })}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-2 "/>
-                    <p className="text-red-500 text-sm mt-1"> {errors.age?.message}</p>
-                </div>
-                <button type="submit"
-                    className="w-full bg-green-600 text-white font-semibold py-2.5 rounded-lg hover:bg-green-700"> Register
-                </button>
+        <form
+            onSubmit={handleSubmit(onSubmit1)}
+            className="w-full max-w-md bg-white rounded-2xl shadow-2xl px-8 py-8 border border-gray-100"
+        >
 
-            </form>
-        </div>
-    );
+            <div className="text-center mb-7">
+                <h1 className="text-3xl font-bold text-gray-800">
+                    Create Account
+                </h1>
+
+                <p className="text-gray-500 mt-2 text-sm">
+                    Register to get started with us
+                </p>
+            </div>
+
+            <div className="flex flex-col gap-2 mb-5">
+                <label className="text-gray-700 font-medium">
+                    Full Name
+                </label>
+
+                <input
+                    placeholder="Enter your name"
+                    type="text"
+                    {...register("name")}
+                    className="w-full border border-gray-300 rounded-lg p-3 outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+
+                <p className="text-red-500 text-sm">
+                    {errors.name?.message}
+                </p>
+            </div>
+
+            <div className="flex flex-col gap-2 mb-5">
+                <label className="text-gray-700 font-medium">
+                    Email 
+                </label>
+
+                <input
+                    placeholder="Enter your email"
+                    type="email"
+                    {...register("email")}
+                    className="w-full border border-gray-300 rounded-lg p-3 outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+
+                <p className="text-red-500 text-sm">
+                    {errors.email?.message}
+                </p>
+            </div>
+
+            <div className="flex flex-col gap-2 mb-5">
+                <label className="text-gray-700 font-medium">
+                    Password
+                </label>
+
+                <input
+                    placeholder="Enter your password"
+                    type="password"
+                    {...register("password")}
+                    className="w-full border border-gray-300 rounded-lg p-3 outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+
+                <p className="text-red-500 text-sm">
+                    {errors.password?.message}
+                </p>
+            </div>
+
+            <div className="flex flex-col gap-2 mb-7">
+                <label className="text-gray-700 font-medium">
+                    Age
+                </label>
+
+                <input
+                    placeholder="Enter your age"
+                    type="number"
+                    {...register("age", { valueAsNumber: true })}
+                    className="w-full border border-gray-300 rounded-lg p-3 outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                />
+
+                <p className="text-red-500 text-sm">
+                    {errors.age?.message}
+                </p>
+            </div>
+
+            <button
+                type="submit"
+                className="w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg shadow-md hover:bg-indigo-700 hover:shadow-lg active:scale-95 transition duration-300"
+            >
+                Create Account
+            </button>
+
+        </form>
+    </div>
+);
 }
 
 export default Register;

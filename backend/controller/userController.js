@@ -8,7 +8,7 @@ const { GetObjectCommand } = require("@aws-sdk/client-s3");
 
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
-const getusers=async(req,res)=> {
+const getusers=async(req,res,next)=> {
     try{
         const users=await User.find().select("-password")
         res.status(200).json({
@@ -87,7 +87,7 @@ const updateuserprofile=async(req,res,next)=>{
     }
 }
 
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req, res,next) => {
   try {
     // Check whether an image was uploaded
     if (!req.file) {
@@ -138,7 +138,7 @@ const uploadProfilePhoto = async (req, res) => {
   }
 };
 
-const getProfilePhoto = async (req, res) => {
+const getProfilePhoto = async (req, res,next) => {
   try {
     // Find the authenticated user's document
     const user = await User.findById(req.user.id);
